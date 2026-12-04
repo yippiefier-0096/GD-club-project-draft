@@ -38,8 +38,15 @@ public class playerController : MonoBehaviour
         velocity.y=Input.GetAxisRaw("Vertical");
         velocity=Vector2.Normalize(velocity);
         if (velocity.magnitude!=0)
-            direction=(int)(Vector2.Angle(Vector2.up,velocity)/45);
+        {
+            direction=(int)(Vector2.SignedAngle(Vector2.right,velocity)/45);
+            direction=direction<0 ? 8+direction : direction;
+            print(direction);
             player_anim.SetInteger("Direction",direction);
+            player_anim.SetBool("Moving",true);
+        }
+        else player_anim.SetBool("Moving",false);
+
         player_body.linearVelocity=velocity*5;             
         
         if (Input.GetKeyDown(KeyCode.Space))

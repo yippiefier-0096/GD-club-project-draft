@@ -18,5 +18,10 @@ MonoBehaviour:
     c_step: {fileID: 0}
     arguments:
       speed: 0
+  - content: 
+    speaker: 
+    c_step: {fileID: 0}
+    arguments:
+      speed: 0
   lock_to_current: 0
   item: {fileID: 0}
